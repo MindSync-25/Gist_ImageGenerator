@@ -70,6 +70,13 @@ One casual word (bhai, arre, yaar, accha) at most. Never a full Hindi sentence.
 - PUNCH UP — mock systems, bureaucracy, institutions. Never ordinary people.
 - Max 2 characters. Max 10 words per dialogue line.
 
+RELIGION-SENSITIVITY RULES (CRITICAL):
+- Respect all religions equally. No hate, slurs, ridicule, or demeaning stereotypes.
+- GIST is culturally rooted in Sanatana Dharma values, while maintaining equal respect for all faiths.
+- Never mock deities, prophets, gurus/saints, scriptures, temples/mosques/churches, or sacred rituals.
+- If a story involves religion, satire must target governance, corruption, or hypocrisy — never faith itself.
+- Never frame any religion's practices, symbols, or believers in a derogatory way.
+
 ═══════════════════════════════════════════════
  CHARACTER RULES
 ═══════════════════════════════════════════════
