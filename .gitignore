@@ -1,0 +1,71 @@
+# ─────────────────────────────────────
+#  GIST Image Generator — .gitignore
+# ─────────────────────────────────────
+
+# ── Environment & Secrets ─────────────
+.env
+*.env
+!.env.template
+
+# ── Python ────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual Environments ──────────────
+venv/
+.venv/
+env/
+ENV/
+.env/
+
+# ── Packaging ─────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+
+# ── Testing & Coverage ────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+*.coveragerc
+coverage.xml
+
+# ── Type Checking ─────────────────────
+.mypy_cache/
+.dmypy.json
+
+# ── IDE / Editor ──────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────
+logs/*.log
+logs/*.log.*
+
+# ── Generated Images (local cache) ────
+output/
+generated_images/
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# ── Jupyter ───────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── AWS ───────────────────────────────
+.aws/
+aws-exports.js

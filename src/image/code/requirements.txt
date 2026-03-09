@@ -1,0 +1,11 @@
+# Dependencies installed INTO the SageMaker container at startup
+# DLC already provides: PyTorch 2.6, transformers 4.51, sagemaker-huggingface-inference-toolkit 2.x
+# DO NOT add sagemaker-huggingface-inference-toolkit here — upgrading it caused PyTorch>=2.4 crash
+# DO NOT add hf_transfer here — we set HF_HUB_ENABLE_HF_TRANSFER=0
+
+diffusers>=0.30.0
+accelerate>=0.30.0
+bitsandbytes>=0.43.0   # 8-bit quantization for T5-XXL: 9.5GB → 4.8GB, keeps total FLUX <16GB so it fits on A10G
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+Pillow>=10.0.0

@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────
+#  GIST Image Generator — Python Dependencies
+# ─────────────────────────────────────────────
+
+# ── News Fetching ──────────────────────────────
+feedparser==6.0.11           # RSS / Atom feed parsing
+trafilatura==1.12.2          # Web content extraction from article URLs
+requests==2.32.3             # HTTP requests (fallback fetching, health checks)
+lxml==5.3.0                  # Fast XML/HTML parser (trafilatura dependency)
+charset-normalizer==3.3.2    # Encoding detection (requests / trafilatura)
+
+# ── AWS SDK ────────────────────────────────────
+boto3==1.34.101              # AWS SDK: Bedrock, SageMaker, S3
+botocore==1.34.101           # Core AWS SDK (boto3 dependency)
+awscrt==0.21.2               # AWS Common Runtime (optional but speeds up S3)
+sagemaker>=2.220.0           # SageMaker Python SDK (model deploy + inference)
+
+# ── PostgreSQL / RDS ───────────────────────────
+psycopg2-binary==2.9.9       # PostgreSQL adapter (binary = no build deps needed)
+SQLAlchemy==2.0.30           # ORM / connection pooling layer
+
+# ── Configuration ──────────────────────────────
+python-dotenv==1.0.1         # Load .env files into os.environ
+
+# ── Data Handling ──────────────────────────────
+pydantic==2.7.1              # Data validation and settings models
+python-dateutil==2.9.0       # Robust date parsing for RSS pubDates
+
+# ── Logging & Utilities ────────────────────────
+colorlog==6.8.2              # Colour-coded console logging
+tenacity==8.3.0              # Retry logic with exponential backoff
+tqdm==4.66.4                 # Progress bars for batch operations
+
+# ── Dev / Testing ──────────────────────────────
+pytest==8.2.1                # Unit & integration test runner
+pytest-cov==5.0.0            # Coverage reports
+python-dotenv[cli]==1.0.1    # dotenv CLI helper
