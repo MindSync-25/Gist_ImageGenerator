@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List
 
-from dotenv import load_dotenv
+from dotenv import load_dotenv, dotenv_values
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Bootstrap: locate & load .env
@@ -33,7 +33,12 @@ if not _ENV_FILE.exists():
         "  Copy .env.template → .env and fill in your values."
     )
 else:
-    load_dotenv(dotenv_path=_ENV_FILE, override=False)
+    # Use project .env as source of truth for runtime config in this repo.
+    # This prevents stale shell-level variables (e.g., old DB_* values) from taking precedence.
+    load_dotenv(dotenv_path=_ENV_FILE, override=True)
+    for _k, _v in dotenv_values(_ENV_FILE).items():
+        if _v is not None:
+            os.environ[_k] = _v
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -96,6 +101,8 @@ def _build_db_credentials() -> dict:
     import boto3
 
     secret_arn = _optional("DB_SECRET_ARN")
+    if secret_arn.lower() in {"disabled", "none", "null", "off", "false"}:
+        secret_arn = ""
     region     = _optional("AWS_REGION", "ap-south-1")
     access_key = _optional("AWS_ACCESS_KEY_ID")
     secret_key = _optional("AWS_SECRET_ACCESS_KEY")
@@ -166,19 +173,8 @@ class AppConfig:
     aws_secret_access_key: str
     aws_profile: str                    # optional; empty string = not used
 
-    # ── AWS Bedrock (Claude Haiku) ────────────────────────────────────────────
-    bedrock_model_id: str
-    bedrock_max_tokens: int
-    bedrock_temperature: float
-    bedrock_endpoint_url: str           # optional override
-
     # ── Fal.ai — FLUX.1-schnell image generation ───────────────────────────────
     fal_key: str
-
-    # ── AWS SageMaker ─────────────────────────────────────────────────────────
-    sagemaker_endpoint_name: str
-    sagemaker_content_type: str
-    sagemaker_accept: str
 
     # ── AWS S3 ────────────────────────────────────────────────────────────────
     s3_bucket_name: str
@@ -250,25 +246,8 @@ def _build_config() -> AppConfig:
         aws_secret_access_key=_optional("AWS_SECRET_ACCESS_KEY"),
         aws_profile=_optional("AWS_PROFILE"),
 
-        # Bedrock
-        bedrock_model_id=_optional(
-            "BEDROCK_MODEL_ID",
-            "anthropic.claude-3-haiku-20240307-v1:0",
-        ),
-        bedrock_max_tokens=_int("BEDROCK_MAX_TOKENS", 512),
-        bedrock_temperature=_float("BEDROCK_TEMPERATURE", 0.9),
-        bedrock_endpoint_url=_optional("BEDROCK_ENDPOINT_URL"),
-
         # Fal.ai
         fal_key=_optional("FAL_KEY"),
-
-        # SageMaker
-        sagemaker_endpoint_name=_optional(
-            "SAGEMAKER_ENDPOINT_NAME",
-            "gist-comic-image-generator-endpoint",
-        ),
-        sagemaker_content_type=_optional("SAGEMAKER_CONTENT_TYPE", "application/json"),
-        sagemaker_accept=_optional("SAGEMAKER_ACCEPT", "application/json"),
 
         # S3
         s3_bucket_name=_optional("S3_BUCKET_NAME", "gist-comic-images"),
@@ -392,10 +371,6 @@ if __name__ == "__main__":
     safe = {
         "app_env": cfg.app_env,
         "aws_region": cfg.aws_region,
-        "bedrock_model_id": cfg.bedrock_model_id,
-        "bedrock_max_tokens": cfg.bedrock_max_tokens,
-        "bedrock_temperature": cfg.bedrock_temperature,
-        "sagemaker_endpoint_name": cfg.sagemaker_endpoint_name,
         "s3_bucket_name": cfg.s3_bucket_name,
         "s3_key_prefix": cfg.s3_key_prefix,
         "db_host": cfg.db_host,
