@@ -51,7 +51,7 @@ def _get_conn() -> psycopg2.extensions.connection:
         user=cfg.db_user,
         password=cfg.db_password,
         connect_timeout=10,
-        sslmode="require",
+        sslmode=cfg.db_sslmode,
     )
 
 

@@ -190,6 +190,7 @@ class AppConfig:
     db_name: str
     db_user: str
     db_password: str            # fetched live from Secrets Manager, NOT stored in .env
+    db_sslmode: str             # sslmode for psycopg2: require | prefer | disable
     db_pool_size: int
     db_max_overflow: int
     db_pool_timeout: int
@@ -263,6 +264,7 @@ def _build_config() -> AppConfig:
         db_name=_db["dbname"],
         db_user=_db["user"],
         db_password=_db["password"],
+        db_sslmode=_optional("DB_SSLMODE", "require"),
         db_pool_size=_int("DB_POOL_SIZE", 5),
         db_max_overflow=_int("DB_MAX_OVERFLOW", 10),
         db_pool_timeout=_int("DB_POOL_TIMEOUT", 30),

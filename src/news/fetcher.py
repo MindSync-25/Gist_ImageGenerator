@@ -36,7 +36,6 @@ PILLARS: dict[str, list[str]] = {
     # ── 1. Politics: Geopolitics + Indian national + KA / AP / Telangana ────
     "POLITICS": [
         "https://www.thehindu.com/news/national/feeder/default.rss",          # The Hindu national
-        "https://feeds.feedburner.com/ndtvnews-india-news",                    # NDTV India
         "https://indianexpress.com/feed/",                                     # Indian Express
         "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",          # TOI national
         "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",     # HT India
@@ -61,9 +60,7 @@ PILLARS: dict[str, list[str]] = {
     # ── 3. Cricket ───────────────────────────────────────────────────────────
     "CRICKET": [
         "https://www.thehindu.com/sport/cricket/feeder/default.rss",           # The Hindu cricket
-        "https://sports.ndtv.com/rss/feeds/cricket-news",                      # NDTV Sports cricket
         "https://timesofindia.indiatimes.com/rssfeeds/4719161.cms",            # TOI sports
-        "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",          # ESPNCricinfo
     ],
 
     # ── 4. Business: Stock market + companies + gold/silver ─────────────────
@@ -73,7 +70,6 @@ PILLARS: dict[str, list[str]] = {
         "https://www.business-standard.com/rss/home_page_top_stories.rss",    # BS
         "https://www.livemint.com/rss/news",                                   # LiveMint
         "https://www.moneycontrol.com/rss/latestnews.xml",                     # Moneycontrol
-        "https://feeds.feedburner.com/ndtvprofit-latest",                      # NDTV Profit
     ],
 
     # ── 5. Trending: Viral / buzzing / pop-culture news ─────────────────────
